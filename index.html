@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Currency Exchange</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 2rem;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #ffd700;
+        }
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); /* Placeholder image from Unsplash */
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 123, 255, 0.5);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        section {
+            padding: 4rem 0;
+        }
+        .info, .facts, .conversion {
+            background-color: #fff;
+            margin: 2rem 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .info .container, .facts .container, .conversion .container {
+            padding: 2rem;
+        }
+        .info h2, .facts h2, .conversion h2 {
+            color: #007bff;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        .info p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .fact-card {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .fact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .fact-card h3 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+        .sample-button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .sample-button:hover {
+            background-color: #0056b3;
+        }
+        footer {
+            background-color: #007bff;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s, transform 1s;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            nav ul {
+                flex-direction: column;
+                margin-top: 1rem;
+            }
+            nav ul li {
+                margin-left: 0;
+                margin-bottom: 0.5rem;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .info h2, .facts h2, .conversion h2 {
+                font-size: 2rem;
+            }
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Pertukaran Mata Uang Global</h1>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Utama</a></li>
+                    <li><a href="#info">Tentang</a></li>
+                    <li><a href="#rates">Nilai Tukar</a></li>
+                    <li><a href="#facts">Fakta Menarik</a></li>
+                    <li><a href="#conversion">Konversi Mata Uang</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h2>Selamat datang di Global Currency Exchange</h2>
+            <p>Jelajahi dunia mata uang, nilai tukar, dan fakta menarik tentang uang di seluruh dunia.</p>
+        </div>
+    </section>
+
+    <section id="info" class="info fade-in">
+        <div class="container">
+            <h2>Apa itu Konversi Mata Uang?</h2>
+            <p>Konversi mata uang adalah proses menukarkan satu mata uang dengan mata uang lain dengan nilai tukar yang disepakati. Hal ini memungkinkan individu, bisnis, dan pemerintah untuk melakukan transaksi internasional dengan lancar. Nilai tukar menentukan seberapa banyak Anda bisa mendapatkan satu mata uang dengan mata uang lain dan berfluktuasi berdasarkan faktor ekonomi seperti inflasi, suku bunga, dan peristiwa geopolitik.</p>
+            <h2>Cara Kerja Nilai Tukar</h2>
+            <p>Nilai tukar adalah nilai suatu mata uang yang dinyatakan dalam mata uang lain. Nilai tukar dapat tetap atau mengambang. Dalam sistem nilai tukar mengambang, nilai tukar ditentukan oleh penawaran dan permintaan di pasar valuta asing. Faktor-faktor yang memengaruhi nilai tukar meliputi neraca perdagangan, stabilitas ekonomi, dan kepercayaan investor. Memahami nilai tukar ini sangat penting bagi wisatawan, importir, dan eksportir untuk membuat keputusan keuangan yang tepat.</p>
+        </div>
+    </section>
+
+    <section id="rates" class="info fade-in">
+        <div class="container">
+            <h2>Memahami Nilai Tukar</h2>
+            <p>Nilai tukar bersifat dinamis dan dapat berubah dengan cepat. Misalnya, jika dolar AS menguat terhadap euro, satu dolar dapat membeli lebih banyak euro. Alat seperti pasangan mata uang (misalnya, USD/EUR) membantu melacak perubahan ini. Data historis menunjukkan tren, misalnya fluktuasi pound Inggris pasca-Brexit. Selalu mendapatkan informasi terbaru dari sumber tepercaya akan memastikan perencanaan yang lebih baik untuk transaksi internasional.</p>
+        </div>
+    </section>
+
+    <section id="facts" class="facts fade-in">
+        <div class="container">
+            <h2>Fakta Menarik Tentang Mata Uang Global</h2>
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <h3>Yen Jepang</h3>
+                    <p>Yen Jepang tidak memiliki koin yang lebih kecil dari 1 yen, menjadikannya salah satu mata uang paling akurat di dunia.</p>
+                </div>
+                <div class="fact-card">
+                    <h3>Ngultrum Bhutan</h3>
+                    <p>Bhutan adalah satu-satunya negara yang tidak mengakui dolar AS sebagai alat pembayaran yang sah, menggunakan ngultrumnya sendiri yang dipatok ke rupee India.</p>
+                </div>
+                <div class="fact-card">
+                    <h3>Franc Swiss</h3>
+                    <p>Franc Swiss dianggap sebagai mata uang yang aman, sering kali naik nilainya selama ketidakpastian ekonomi global.</p>
+                </div>
+                <div class="fact-card">
+                    <h3>Dolar Zimbabwe</h3>
+                    <p>Zimbabwe meninggalkan dolarnya pada tahun 2009 karena hiperinflasi, yang menyebabkan penggunaan banyak mata uang asing seperti dolar AS dan rand Afrika Selatan.</p>
+                </div>
+                <div class="fact-card">
+                    <h3>Euro</h3>
+                    <p>Euro adalah mata uang resmi 19 negara Eropa, yang melambangkan persatuan dan integrasi ekonomi di UE.</p>
+                </div>
+                <div class="fact-card">
+                    <h3>Bitcoin</h3>
+                    <p>Meskipun bukan mata uang tradisional, Bitcoin adalah mata uang digital terdesentralisasi yang telah menginspirasi diskusi global tentang masa depan uang.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conversion" class="conversion fade-in">
+        <div class="container">
+            <h2>Konversi Mata Uang</h2>
+            <p>Tekan tombol di bawah ini untuk melakukan konversi mata uang dunia</p>
+            <a href="konverter.html">
+                <button class="sample-button">Mulai konversi</button>
+            </a>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; 2023 Global Currency Exchange. All rights reserved.</p>
+            <p>Contact us at info@globalcurrencyexchange.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
